@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SectionDraft v1",
+  "type": "object",
+  "required": ["section_id", "blocks"],
+  "properties": {
+    "section_id": { "type": "string", "minLength": 1 },
+    "blocks": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/block" },
+      "minItems": 1
+    }
+  },
+  "definitions": {
+    "block": {
+      "type": "object",
+      "required": ["type", "text"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "intro",
+            "definition",
+            "theorem",
+            "lemma",
+            "proposition",
+            "proof",
+            "example",
+            "exercise",
+            "remark",
+            "note",
+            "figure_placeholder",
+            "equation"
+          ]
+        },
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "text": { "type": "string" },
+        "symbols_introduced": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

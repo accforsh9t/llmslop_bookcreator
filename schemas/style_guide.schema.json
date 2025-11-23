@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StyleGuide v1",
+  "type": "object",
+  "required": ["tone_of_voice", "notation", "numbering_scheme", "figure_style"],
+  "properties": {
+    "tone_of_voice": { "type": "string" },
+    "notation": {
+      "type": "object",
+      "properties": {
+        "vectors": { "type": "string" },
+        "scalars": { "type": "string" },
+        "sets": { "type": "string" },
+        "operators": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "theorem_env_names": {
+      "type": "object",
+      "properties": {
+        "theorem": { "type": "string" },
+        "lemma": { "type": "string" },
+        "proposition": { "type": "string" },
+        "corollary": { "type": "string" },
+        "definition": { "type": "string" },
+        "example": { "type": "string" },
+        "exercise": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "numbering_scheme": { "type": "string" },
+    "citation_style": { "type": "string" },
+    "color_palette": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "figure_style": {
+      "type": "object",
+      "required": ["dpi_min"],
+      "properties": {
+        "fonts": { "type": "string" },
+        "line_width": { "type": "number", "minimum": 0 },
+        "dpi_min": { "type": "integer", "minimum": 72 },
+        "bg_rules": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

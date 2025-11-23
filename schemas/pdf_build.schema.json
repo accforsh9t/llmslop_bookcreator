@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PdfBuild v1",
+  "type": "object",
+  "required": ["build_steps", "logs"],
+  "properties": {
+    "build_steps": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "logs": { "type": "string" },
+    "output_pdf": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FigureRenderOutput v1",
+  "type": "object",
+  "required": ["assets", "latex_snippets"],
+  "properties": {
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path"],
+        "properties": {
+          "id": { "type": "string" },
+          "path": { "type": "string" },
+          "caption": { "type": "string" },
+          "format": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "latex_snippets": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

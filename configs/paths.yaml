@@ -1,0 +1,7 @@
+# Пути для артефактов и логов.
+artifacts_dir: data/artifacts
+cache_dir: data/cache
+logs_dir: logs
+assets_dir: assets
+schemas_dir: schemas
+configs_dir: configs

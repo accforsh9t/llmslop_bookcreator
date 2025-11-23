@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FigureSpecs v1",
+  "type": "object",
+  "required": ["section_id", "figures"],
+  "properties": {
+    "section_id": { "type": "string", "minLength": 1 },
+    "figures": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/figure" },
+      "minItems": 0
+    }
+  },
+  "definitions": {
+    "figure": {
+      "type": "object",
+      "required": ["id", "caption", "intent"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "caption": { "type": "string" },
+        "intent": { "type": "string" },
+        "data_source": { "type": "string" },
+        "palette": { "type": "string" },
+        "size_hint": { "type": "string" },
+        "format_hint": {
+          "type": "string",
+          "enum": ["tikz", "png", "svg", "jpg", "pdf"]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

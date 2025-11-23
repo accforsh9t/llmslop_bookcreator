@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BookSpec v1",
+  "type": "object",
+  "required": ["title", "audience", "rigor_level", "primary_topics", "output_lang"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "audience": { "type": "string", "minLength": 1 },
+    "rigor_level": { "type": "string", "minLength": 1 },
+    "style_tone": { "type": "string" },
+    "license": { "type": "string" },
+    "primary_topics": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "exclusions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "references": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "output_lang": { "type": "string", "minLength": 2 },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "length_pages": { "type": "integer", "minimum": 1 },
+        "deadline": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

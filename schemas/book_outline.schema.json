@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BookOutline v1",
+  "type": "object",
+  "required": ["parts"],
+  "properties": {
+    "parts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/part" },
+      "minItems": 1
+    }
+  },
+  "definitions": {
+    "part": {
+      "type": "object",
+      "required": ["id", "title", "chapters"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "goal": { "type": "string" },
+        "chapters": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/chapter" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "chapter": {
+      "type": "object",
+      "required": ["id", "title", "sections"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "learning_objectives": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "key_results": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "exercises_expected": { "type": "integer", "minimum": 0 },
+        "intro_required": { "type": "boolean", "default": true },
+        "sections": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/section" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "bullets": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "figures_expected": { "type": "integer", "minimum": 0 },
+        "intro": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Issues",
+  "type": "object",
+  "properties": {
+    "math": { "$ref": "#/definitions/issues_list" },
+    "pedagogy": { "$ref": "#/definitions/issues_list" },
+    "crossref": { "$ref": "#/definitions/issues_list" },
+    "layout": { "$ref": "#/definitions/issues_list" },
+    "figures": { "$ref": "#/definitions/issues_list" },
+    "consistency": { "$ref": "#/definitions/issues_list" },
+    "warnings": { "$ref": "#/definitions/issues_list" }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "issues_list": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/issue" }
+    },
+    "issue": {
+      "type": "object",
+      "required": ["id", "severity", "msg"],
+      "properties": {
+        "id": { "type": "string" },
+        "severity": {
+          "type": "string",
+          "enum": ["blocker", "major", "minor"]
+        },
+        "location": { "type": "string" },
+        "msg": { "type": "string" },
+        "suggested_fix": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Пороги качества и лимиты итераций.
+issues:
+  allow_minors: 0
+  overfull_hbox_limit: 5
+  figure_dpi_min: 200
+  figure_style_required: true
+
+iterations:
+  section_rewrite_limit: 3
+  pipeline_max_passes: 2
+
+priority:
+  - math
+  - crossref
+  - layout
+  - pedagogy
+  - style
